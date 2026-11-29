@@ -38,10 +38,6 @@ M.on_attach = function(client, bufnr)
 				apply = true,
 				bufnr = bufnr,
 			})
-			-- format after changing import order
-			vim.defer_fn(function()
-				require("conform").format({ bufnr = bufnr })
-			end, 50) -- slight delay to allow for the import order to go first
 		end, opts)
 	end
 end
