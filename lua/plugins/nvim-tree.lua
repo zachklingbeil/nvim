@@ -17,7 +17,27 @@ return {
 				dotfiles = false, -- Show hidden files (dotfiles)
 			},
 			view = {
-				adaptive_size = true,
+				float = {
+					enable = true,
+					quit_on_focus_loss = true,
+					open_win_config = function()
+						local width = math.floor(vim.o.columns * 0.50)
+						local height = math.floor(vim.o.lines * 0.50)
+						return {
+							relative = "editor",
+							border = "rounded",
+							width = width,
+							height = height,
+							row = math.floor((vim.o.lines - height) / 2),
+							col = math.floor((vim.o.columns - width) / 2),
+						}
+					end,
+				},
+			},
+			actions = {
+				open_file = {
+					quit_on_open = true,
+				},
 			},
 		})
 	end,

@@ -28,6 +28,11 @@ return {
 			desc = "Recent Files",
 		},
 		{
+			"<leader>fp",
+			"<cmd>AutoSession search<CR>",
+			desc = "Sessions",
+		},
+		{
 			"<leader>fR",
 			function()
 				require("fzf-lua").resume()
