@@ -12,7 +12,7 @@ vim.lsp.config("*", {
 	capabilities = require("blink.cmp").get_lsp_capabilities(),
 })
 
-vim.lsp.enable({
+local servers = {
 	"bashls",
 	"cssls",
 	"dockerls",
@@ -22,4 +22,9 @@ vim.lsp.enable({
 	"lua_ls",
 	"marksman",
 	"ts_ls",
+}
+
+require("mason-lspconfig").setup({
+	ensure_installed = servers,
+	automatic_enable = servers,
 })
